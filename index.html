@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GG_store | Joki Blox Fruits</title>
+  <link rel="stylesheet" href="/tailwind.css">
+  <style>
+    body { background:#0a0a0a; color:#fff; overflow-x:hidden; }
+    .comic-bg {
+      background-image: radial-gradient(circle at 50% 0%, rgba(250,204,21,.08), transparent 55%),
+        repeating-linear-gradient(-45deg, transparent 0 36px, rgba(255,255,255,.025) 36px 38px);
+    }
+    .poster-card { background:#141414; border:3px solid #fff; box-shadow:6px 6px 0 rgba(255,255,255,.14); transition:.2s ease; }
+    .poster-card:hover { border-color:#facc15; transform:translateY(-2px); box-shadow:6px 6px 0 rgba(250,204,21,.35); }
+    .skew-badge { transform:skewX(-10deg); }
+    .unskew-text { transform:skewX(10deg); }
+  </style>
+</head>
+<body class="comic-bg font-sans antialiased selection:bg-yellowgg selection:text-black">
+  <nav class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b-2 border-white/15">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-white text-black grid place-items-center"><i data-lucide="crown" class="w-5 h-5 fill-current"></i></div>
+        <span class="font-display text-2xl">GG<span class="text-yellowgg">_store</span></span>
+      </a>
+      <div class="hidden md:flex gap-6 font-display text-sm uppercase">
+        <button onclick="setFilter('kalkulator')" class="hover:text-yellowgg">Kalkulator</button>
+        <button onclick="setFilter('quest')" class="hover:text-yellowgg">Quest</button>
+        <button onclick="setFilter('awaken')" class="hover:text-yellowgg">Awaken</button>
+      </div>
+      <button onclick="openCart()" class="relative flex items-center gap-2 bg-white text-black hover:bg-yellowgg font-display px-4 py-2 rounded-xl">
+        <i data-lucide="shopping-cart" class="w-5 h-5"></i><span class="hidden sm:inline">KERANJANG</span>
+        <span id="nav-count" class="bg-black text-yellowgg text-xs px-2 py-.5 rounded-full">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b-2 border-white/10 text-center">
+    <div class="relative max-w-4xl mx-auto px-4 flex flex-col items-center">
+      <i data-lucide="crown" class="w-14 h-14 text-yellowgg fill-yellowgg mb-3"></i>
+      <h1 class="font-display text-5xl sm:text-7xl md:text-8xl leading-none">GG<span class="text-yellowgg">_</span>store</h1>
+      <div class="my-5 inline-flex items-center gap-2.5 bg-black border-[3px] border-white px-5 py-2 rounded-full">
+        <i data-lucide="shield-check" class="w-5 h-5 text-yellowgg"></i>
+        <span class="font-display text-lg sm:text-xl">100% TRUSTED</span>
+      </div>
+      <p class="text-gray-300 max-w-xl mb-8">Layanan joki <strong class="text-white">Blox Fruits</strong> cepat, aman, dan terpercaya. Dikerjakan manual tanpa script/cheat.</p>
+      <a href="#katalog" class="inline-flex items-center gap-3 bg-yellowgg hover:bg-white text-black font-display text-xl px-9 py-3.5 rounded-2xl border-4 border-black shadow-[0_0_0_3px_#fff]">SHOP NOW! <i data-lucide="chevrons-down" class="w-6 h-6"></i></a>
+    </div>
+  </header>
+
+  <main id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 pb-28 space-y-12">
+    <div class="flex flex-wrap justify-center gap-3">
+      <button data-filter="all" onclick="setFilter('all')" class="filter-btn bg-yellowgg text-black font-display px-5 py-2.5 rounded-xl border-2 border-yellowgg">SEMUA</button>
+      <button data-filter="kalkulator" onclick="setFilter('kalkulator')" class="filter-btn bg-cardgg text-white font-display px-5 py-2.5 rounded-xl border-2 border-white/20">KALKULATOR</button>
+      <button data-filter="quest" onclick="setFilter('quest')" class="filter-btn bg-cardgg text-white font-display px-5 py-2.5 rounded-xl border-2 border-white/20">QUEST</button>
+      <button data-filter="awaken" onclick="setFilter('awaken')" class="filter-btn bg-cardgg text-white font-display px-5 py-2.5 rounded-xl border-2 border-white/20">AWAKEN</button>
+    </div>
+
+    <section id="section-kalkulator" class="catalog-section space-y-6">
+      <div class="flex items-center justify-center">
+        <div class="h-1 bg-white flex-1 max-w-[160px] hidden sm:block"></div>
+        <div class="bg-white text-black font-display text-2xl sm:text-3xl px-7 py-1.5 skew-badge mx-4"><span class="inline-flex items-center gap-2 unskew-text"><i data-lucide="calculator" class="w-6 h-6"></i>KALKULATOR JOKI</span></div>
+        <div class="h-1 bg-white flex-1 max-w-[160px] hidden sm:block"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="poster-card rounded-3xl p-5 sm:p-6">
+          <div class="flex justify-between mb-4"><div><span class="bg-yellowgg text-black font-display text-[11px] px-2.5 py-1 rounded">POPULER</span><h3 class="font-display text-3xl mt-2">LEVELING</h3><p class="text-yellowgg font-display text-xl">Rp30 <span class="text-gray-300 text-xs font-sans">/ 1 level</span></p></div><i data-lucide="trending-up" class="w-8 h-8 text-yellowgg"></i></div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
+            <div><label class="text-xs text-gray-400 font-bold">LEVEL PEMBELI</label><input id="lvl-start" type="number" min="1" max="2599" value="1" class="mt-1 w-full bg-black border-2 border-white/25 rounded-xl px-3 py-2.5 font-display text-lg focus:border-yellowgg outline-none"></div>
+            <div><label class="text-xs text-gray-400 font-bold">LEVEL TUJUAN</label><input id="lvl-target" type="number" min="2" max="2600" value="101" class="mt-1 w-full bg-black border-2 border-white/25 rounded-xl px-3 py-2.5 font-display text-lg text-yellowgg focus:border-yellowgg outline-none"></div>
+          </div>
+          <div id="lvl-error" class="hidden mt-3 text-xs text-red-400">Level Tujuan harus lebih tinggi dari Level Pembeli!</div>
+          <div class="mt-4 flex justify-between items-center bg-black rounded-xl px-4 py-3 border border-white/15"><span class="text-xs text-gray-300">Selisih: <strong id="lvl-diff" class="text-white">100 Level</strong></span><strong id="lvl-price" class="font-display text-2xl text-yellowgg">Rp3.000</strong></div>
+          <button id="btn-lvl" class="mt-4 w-full bg-yellowgg hover:bg-white text-black font-display py-3 rounded-xl flex justify-center items-center gap-2"><i data-lucide="plus" class="w-5 h-5"></i>TAMBAH KE KERANJANG</button>
+        </article>
+
+        <article class="poster-card rounded-3xl p-5 sm:p-6">
+          <div class="flex justify-between mb-4"><div><span class="bg-white text-black font-display text-[11px] px-2.5 py-1 rounded">CEPAT</span><h3 class="font-display text-3xl mt-2">MASTERY</h3><p class="text-yellowgg font-display text-xl">Rp2.500 <span class="text-gray-300 text-xs font-sans">/ 100 mastery</span></p></div><i data-lucide="swords" class="w-8 h-8 text-yellowgg"></i></div>
+          <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
+            <div><label class="text-xs text-gray-400 font-bold">MASTERY SAAT INI</label><input id="mas-start" type="number" min="0" max="599" value="0" class="mt-1 w-full bg-black border-2 border-white/25 rounded-xl px-3 py-2.5 font-display text-lg focus:border-yellowgg outline-none"></div>
+            <div><label class="text-xs text-gray-400 font-bold">MASTERY TUJUAN</label><input id="mas-target" type="number" min="1" max="600" value="100" class="mt-1 w-full bg-black border-2 border-white/25 rounded-xl px-3 py-2.5 font-display text-lg text-yellowgg focus:border-yellowgg outline-none"></div>
+          </div>
+          <div id="mas-error" class="hidden mt-3 text-xs text-red-400">Mastery Tujuan harus lebih tinggi dari Mastery Saat Ini!</div>
+          <div class="mt-4 flex justify-between items-center bg-black rounded-xl px-4 py-3 border border-white/15"><span class="text-xs text-gray-300">Selisih: <strong id="mas-diff" class="text-white">100 Mastery</strong></span><strong id="mas-price" class="font-display text-2xl text-yellowgg">Rp2.500</strong></div>
+          <button id="btn-mas" class="mt-4 w-full bg-yellowgg hover:bg-white text-black font-display py-3 rounded-xl flex justify-center items-center gap-2"><i data-lucide="plus" class="w-5 h-5"></i>TAMBAH KE KERANJANG</button>
+        </article>
+
+        <article class="poster-card rounded-3xl p-5 lg:col-span-2">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+            <div><span class="bg-yellowgg text-black font-display text-[11px] px-2.5 py-1 rounded">FRAGMENT</span><h3 class="font-display text-3xl mt-2">KALKULATOR <span class="text-yellowgg">FRAGMENT</span></h3><p class="text-xs text-gray-300 mt-1">1.000 Fragment = <strong class="text-yellowgg">Rp1.500</strong> (Maks. 20.000)</p></div>
+            <div class="bg-black border-2 border-yellowgg/80 rounded-2xl px-6 py-3 text-center"><div class="text-[11px] text-gray-400">TOTAL ESTIMASI</div><div id="frag-price" class="font-display text-3xl text-yellowgg">Rp1.500</div></div>
+          </div>
+          <div class="flex gap-4 items-center bg-black/60 border border-white/15 rounded-2xl p-4">
+            <input id="frag-slider" type="range" min="1000" max="20000" step="1000" value="1000" class="flex-1 accent-yellowgg">
+            <input id="frag-input" type="number" min="1000" max="20000" step="1000" value="1000" class="w-28 bg-black border-2 border-white/25 rounded-xl px-3 py-2 text-center font-display text-xl text-yellowgg outline-none">
+          </div>
+          <button id="btn-frag" class="mt-4 w-full bg-yellowgg hover:bg-white text-black font-display text-lg py-3.5 rounded-xl flex justify-center items-center gap-2"><i data-lucide="plus" class="w-5 h-5"></i>TAMBAH FRAGMENT KE KERANJANG</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="section-quest" class="catalog-section space-y-6">
+      <div class="text-center"><div class="inline-block bg-white text-black font-display text-3xl px-7 py-1 skew-badge"><span class="unskew-text inline-flex items-center gap-2"><i data-lucide="scroll-text" class="w-6 h-6"></i>QUEST</span></div></div>
+      <div class="poster-card rounded-3xl p-4 sm:p-6"><div id="quest-list" class="divide-y divide-white/15"></div></div>
+    </section>
+
+    <section id="section-awaken" class="catalog-section space-y-6">
+      <div class="text-center"><div class="inline-block bg-white text-black font-display text-3xl px-7 py-1 skew-badge"><span class="unskew-text inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-6 h-6"></i>AWAKEN</span></div></div>
+      <div id="awaken-list" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <footer class="bg-black border-t-4 border-white py-10 text-center">
+    <a href="#katalog" class="inline-block bg-white hover:bg-yellowgg text-black font-display text-3xl px-8 py-2 rounded-xl mb-5">SHOP NOW!</a>
+    <div class="text-gray-400 text-sm">&copy; 2026 <strong class="text-white">GG_store</strong> &bull; Toko Joki Blox Fruits 100% Trusted.</div>
+  </footer>
+
+  <button onclick="openCart()" class="fixed bottom-5 right-5 z-30 flex items-center gap-2 bg-yellowgg text-black font-display px-5 py-3.5 rounded-2xl border-2 border-black shadow-[0_6px_25px_rgba(250,204,21,.45)]">
+    <i data-lucide="shopping-cart" class="w-6 h-6"></i><span id="float-total">Rp0</span><span id="float-count" class="bg-black text-yellowgg text-xs px-2 py-.5 rounded-full">0</span>
+  </button>
+
+  <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 bg-black/80 z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0e0e0e] border-l-4 border-white z-50 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b-2 border-white/15 flex justify-between"><h2 class="font-display text-2xl"><i data-lucide="shopping-cart" class="inline w-6 h-6 text-yellowgg"></i> KERANJANG</h2><button onclick="closeCart()" class="text-2xl">&times;</button></div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 bg-black border-t-2 border-white/15 space-y-4">
+      <div class="flex justify-between font-display"><span>TOTAL</span><span id="cart-total" class="text-yellowgg text-2xl">Rp0</span></div>
+      <input id="checkout-username" type="text" placeholder="Username Roblox (Opsional)" class="w-full bg-[#181818] border-2 border-white/20 rounded-xl px-4 py-2.5">
+      <button onclick="checkout()" class="w-full bg-yellowgg hover:bg-white text-black font-display text-lg py-3.5 rounded-xl"><i data-lucide="message-circle" class="inline w-5 h-5"></i> CHECKOUT VIA WHATSAPP</button>
+    </div>
+  </aside>
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] bg-yellowgg text-black font-display text-sm px-5 py-2.5 rounded-xl opacity-0 pointer-events-none transition-opacity">Berhasil ditambahkan!</div>
+
+  <script>
+    const QUEST_ITEMS=[
+      {id:'cdk',name:'CDK',price:55000,req:'Level 2200+, Yama & Tushita masing-masing 350 mastery'},
+      {id:'second-sea',name:'Second Sea Quest',price:35000,req:'Level 700+'},
+      {id:'third-sea',name:'Third Sea Quest',price:35000,req:'Level 1500+'},
+      {id:'bartilo',name:'Bartilo',price:15000,req:'-'},
+      {id:'citizen',name:'Citizen',price:20000,req:'5.000.000 Belly & 5.000 Instinct EXP'},
+      {id:'rengoku',name:'Rengoku',price:5000,req:'-'},
+      {id:'saber',name:'Saber',price:5000,req:'-'},
+      {id:'yama',name:'Yama',price:30000,req:'Minimal Level 1500'},
+      {id:'tushita',name:'Tushita',price:30000,req:'Minimal Level 2000'}
+    ];
+    const AWAKEN_ITEMS=[{id:'raid-normal',name:'Raid Normal',price:1000},{id:'raid-advanced',name:'Raid Advanced',price:4000}];
+    let cart=[];
+    const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+    function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+
+    function setFilter(filter){
+      document.querySelectorAll('.filter-btn').forEach(b=>{
+        const active=b.dataset.filter===filter;
+        b.className='filter-btn font-display px-5 py-2.5 rounded-xl border-2 '+(active?'bg-yellowgg text-black border-yellowgg':'bg-cardgg text-white border-white/20');
+      });
+      ['kalkulator','quest','awaken'].forEach(name=>document.getElementById('section-'+name).classList.toggle('hidden',filter!=='all'&&filter!==name));
+    }
+    function renderCatalog(){
+      document.getElementById('quest-list').innerHTML=QUEST_ITEMS.map(q=>`
+        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1 grid sm:grid-cols-12 gap-2 items-center"><strong class="sm:col-span-4 font-display text-xl">${q.name}</strong><strong class="sm:col-span-2 text-yellowgg">${rp(q.price)}</strong><div class="sm:col-span-6 text-xs text-gray-300">${q.req==='-'?'Tanpa Requirement':'<strong>Req:</strong> '+q.req}</div></div>
+          <button onclick="addToCart('${q.id}','${q.name}',${q.price},1)" class="bg-white/10 hover:bg-yellowgg hover:text-black border border-white/25 font-display text-xs px-4 py-2.5 rounded-xl"><i data-lucide="plus" class="inline w-4 h-4"></i> Tambah</button>
+        </div>`).join('');
+      document.getElementById('awaken-list').innerHTML=AWAKEN_ITEMS.map(a=>`
+        <article class="poster-card rounded-3xl p-6 flex items-center justify-between gap-4">
+          <div><h3 class="font-display text-2xl">${a.name}</h3><p class="font-display text-2xl text-yellowgg">${rp(a.price)} <span class="text-xs text-gray-300 font-sans">/ raid</span></p></div>
+          <div class="flex items-center gap-2"><input id="qty-${a.id}" type="number" min="1" value="1" class="w-16 bg-black border-2 border-white/25 rounded-xl px-2 py-2 text-center text-yellowgg">
+          <button onclick="addAwaken('${a.id}','${a.name}',${a.price})" class="bg-yellowgg text-black font-display text-xs px-3 py-3 rounded-xl">TAMBAH</button></div>
+        </article>`).join('');
+      refreshIcons();
+    }
+    function updateLevel(){
+      const s=+document.getElementById('lvl-start').value||0,t=+document.getElementById('lvl-target').value||0,d=t-s;
+      document.getElementById('lvl-error').classList.toggle('hidden',d>0);
+      document.getElementById('btn-lvl').disabled=d<=0;
+      document.getElementById('lvl-diff').textContent=Math.max(0,d)+' Level';
+      document.getElementById('lvl-price').textContent=rp(Math.max(0,d)*30);
+    }
+    function updateMastery(){
+      const s=+document.getElementById('mas-start').value||0,t=+document.getElementById('mas-target').value||0,d=t-s,p=Math.ceil(d/100);
+      document.getElementById('mas-error').classList.toggle('hidden',d>0);
+      document.getElementById('btn-mas').disabled=d<=0;
+      document.getElementById('mas-diff').textContent=Math.max(0,d)+' Mastery';
+      document.getElementById('mas-price').textContent=rp(Math.max(0,p)*2500);
+    }
+    function updateFragment(){
+      let v=+document.getElementById('frag-input').value||1000;
+      v=Math.max(1000,Math.min(20000,v)); document.getElementById('frag-input').value=v; document.getElementById('frag-slider').value=v;
+      document.getElementById('frag-price').textContent=rp(v/1000*1500);
+    }
+    function addAwaken(id,name,price){ const q=Math.max(1,+document.getElementById('qty-'+id).value||1); addToCart(id,name,price,q); }
+    function addToCart(id,name,price,qty){
+      const found=cart.find(i=>i.id===id); found?found.qty+=qty:cart.push({id,name,price,qty}); updateCart();
+      const toast=document.getElementById('toast');toast.classList.remove('opacity-0');setTimeout(()=>toast.classList.add('opacity-0'),2200);
+    }
+    function updateCart(){
+      const qty=cart.reduce((n,i)=>n+i.qty,0),total=cart.reduce((n,i)=>n+i.price*i.qty,0);
+      document.getElementById('nav-count').textContent=qty;document.getElementById('float-count').textContent=qty;
+      document.getElementById('float-total').textContent=rp(total);document.getElementById('cart-total').textContent=rp(total);
+      document.getElementById('cart-items').innerHTML=cart.length?cart.map(i=>`
+        <div class="bg-[#161616] border border-white/15 rounded-xl p-3.5 flex items-center justify-between"><div><h4 class="font-display text-sm">${i.name}</h4><p class="text-yellowgg">${rp(i.price)} <span class="text-gray-400">x ${i.qty}</span></p></div><div class="flex gap-1"><button onclick="cartQty('${i.id}',-1)" class="w-8 h-8 bg-black rounded">-</button><button onclick="cartQty('${i.id}',1)" class="w-8 h-8 bg-black rounded">+</button><button onclick="removeCart('${i.id}')" class="w-8 h-8 text-red-400">&times;</button></div></div>`).join(''):`<div class="h-full grid place-items-center text-center text-gray-500"><div><p class="font-display text-lg">Keranjang masih kosong</p></div></div>`;
+      refreshIcons();
+    }
+    function cartQty(id,delta){const i=cart.find(x=>x.id===id);if(i){i.qty+=delta;if(i.qty<=0)cart=cart.filter(x=>x.id!==id)}updateCart();}
+    function removeCart(id){cart=cart.filter(i=>i.id!==id);updateCart();}
+    function openCart(){document.getElementById('cart-drawer').classList.remove('translate-x-full');document.getElementById('cart-backdrop').classList.remove('hidden');}
+    function closeCart(){document.getElementById('cart-drawer').classList.add('translate-x-full');document.getElementById('cart-backdrop').classList.add('hidden');}
+    function checkout(){
+      if(!cart.length){const t=document.getElementById('toast');t.textContent='Keranjang masih kosong!';t.classList.remove('opacity-0');setTimeout(()=>t.classList.add('opacity-0'),2200);return;}
+      const user=document.getElementById('checkout-username').value.trim()||'-';let total=0;
+      let msg='Halo Admin *GG_store*, saya mau order joki Blox Fruits:\\n\\n*Username Roblox:* '+user+'\\n\\n*Daftar Pesanan:*\\n';
+      cart.forEach((i,n)=>{const sub=i.price*i.qty;total+=sub;msg+=(n+1)+'. '+i.name+' (x'+i.qty+') = '+rp(sub)+'\\n';});
+      msg+='\\n*TOTAL HARGA:* '+rp(total);
+      window.open('https://wa.me/639127519527?text='+encodeURIComponent(msg),'_blank');
+    }
+
+    window.addEventListener('DOMContentLoaded',()=>{
+      renderCatalog();updateCart();updateLevel();updateMastery();updateFragment();
+      ['lvl-start','lvl-target'].forEach(id=>document.getElementById(id).addEventListener('input',updateLevel));
+      ['mas-start','mas-target'].forEach(id=>document.getElementById(id).addEventListener('input',updateMastery));
+      document.getElementById('frag-slider').addEventListener('input',e=>{document.getElementById('frag-input').value=e.target.value;updateFragment();});
+      document.getElementById('frag-input').addEventListener('input',updateFragment);
+      document.getElementById('btn-lvl').onclick=()=>{const s=+document.getElementById('lvl-start').value,t=+document.getElementById('lvl-target').value,d=t-s;if(d>0)addToCart('lvl-'+s+'-'+t,'Leveling (Lvl '+s+' -> '+t+')',d*30,1);};
+      document.getElementById('btn-mas').onclick=()=>{const s=+document.getElementById('mas-start').value,t=+document.getElementById('mas-target').value,d=t-s,p=Math.ceil(d/100);if(d>0)addToCart('mas-'+s+'-'+t,'Mastery ('+s+' -> '+t+')',p*2500,1);};
+      document.getElementById('btn-frag').onclick=()=>{updateFragment();const v=+document.getElementById('frag-input').value;addToCart('frag-'+v,v.toLocaleString('id-ID')+' Fragment',v/1000*1500,1);};
+      refreshIcons();
+    });
+  </script>
+</body>
+</html>
